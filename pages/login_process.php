@@ -27,7 +27,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit();
     }
 
-    if ($raw_pass !== $user['password']) {
+    // ✅ FIXED: password_verify() use karo — plain text compare nahi
+    if (!password_verify($raw_pass, $user['password'])) {
         echo "<script>alert('Incorrect password. Please try again.'); window.history.back();</script>";
         exit();
     }

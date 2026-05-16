@@ -1148,7 +1148,7 @@ fetch('get_dashboard_data.php')
     const investors = result.investors || [];
 
     // STATS
-    document.getElementById("statProps").innerText = 0;
+    document.getElementById("statProps").innerText     = stats.total_properties  ?? 0;
     document.getElementById("statInvestors").innerText = stats.active_investors || 0;
     document.getElementById("statCheques").innerText = stats.active_cheques || 0;
 
