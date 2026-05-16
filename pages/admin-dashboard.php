@@ -174,65 +174,7 @@
     @media(max-width:576px){.stats-row{grid-template-columns:1fr}}
   </style>
 </head>
-<script>
-fetch('get_dashboard_data.php')
-  .then(response => response.json())
-  .then(result => {
-
-    console.log(result);
-
-    if (!result.success) {
-      alert(result.message);
-      return;
-    }
-
-    const stats = result.stats || {};
-const investors = result.investors || [];
-
-// STATS
-document.getElementById("statProps").innerText = 0;
-document.getElementById("statInvestors").innerText = stats.active_investors || 0;
-document.getElementById("statCheques").innerText = stats.active_cheques || 0;
-
-// TABLE
-const tbody = document.getElementById("investorsBody");
-tbody.innerHTML = "";
-
-investors.forEach(inv => {
-
-  tbody.innerHTML += `
-    <tr>
-      <td>${inv.id}</td>
-      <td><strong>${inv.full_name}</strong></td>
-      <td>${inv.email}</td>
-      <td>${inv.phone || '-'}</td>
-      <td>${inv.cnic || '-'}</td>
-      <td>${inv.city || '-'}</td>
-      <td>${inv.created_at}</td>
-      <td>
-        <span class="badge badge-gold">${inv.status}</span>
-      </td>
-      <td>
-        <button class="action-btn"
-          onclick="viewInvestor({
-            id:'${inv.id}',
-            name:'${inv.full_name}',
-            email:'${inv.email}',
-            phone:'${inv.phone || '-'}',
-            cnic:'${inv.cnic || '-'}',
-            city:'${inv.city || '-'}',
-            reg:'${inv.created_at}',
-            status:'${inv.status}',
-            investments:'0',
-            totalInvested:'—'
-          })">
-          <i class="fas fa-eye" style="color:var(--gold)"></i>
-        </button>
-      </td>
-    </tr>
-  `;
-});
-
+<body>
 <!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-brand">
@@ -345,7 +287,7 @@ investors.forEach(inv => {
               <tr data-status="approved">
                 <td style="color:var(--text-muted)">001</td>
                 <td><strong>Ahmed Khan</strong></td>
-                <td style="color:var(--text-muted)"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="36575e5b535276535b575f5a1855595b">[email&#160;protected]</a></td>
+                <td style="color:var(--text-muted)">ahmed@email.com</td>
                 <td>+92 300 1234567</td>
                 <td style="color:var(--text-muted)">35202-XXXXXXX-1</td>
                 <td>Lahore</td>
@@ -359,7 +301,7 @@ investors.forEach(inv => {
               <tr data-status="pending">
                 <td style="color:var(--text-muted)">002</td>
                 <td><strong>Sara Malik</strong></td>
-                <td style="color:var(--text-muted)"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="98ebf9eaf9d8fdf5f9f1f4b6fbf7f5">[email&#160;protected]</a></td>
+                <td style="color:var(--text-muted)">sara@email.com</td>
                 <td>+92 311 9876543</td>
                 <td style="color:var(--text-muted)">42201-XXXXXXX-2</td>
                 <td>Islamabad</td>
@@ -374,7 +316,7 @@ investors.forEach(inv => {
               <tr data-status="pending">
                 <td style="color:var(--text-muted)">003</td>
                 <td><strong>Bilal Raza</strong></td>
-                <td style="color:var(--text-muted)"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="98faf1f4f9f4d8fdf5f9f1f4b6fbf7f5">[email&#160;protected]</a></td>
+                <td style="color:var(--text-muted)">bilal@email.com</td>
                 <td>+92 333 5551234</td>
                 <td style="color:var(--text-muted)">61101-XXXXXXX-3</td>
                 <td>Karachi</td>
@@ -389,7 +331,7 @@ investors.forEach(inv => {
               <tr data-status="approved">
                 <td style="color:var(--text-muted)">004</td>
                 <td><strong>Ayesha Qureshi</strong></td>
-                <td style="color:var(--text-muted)"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bddcc4d8ced5dcfdd8d0dcd4d193ded2d0">[email&#160;protected]</a></td>
+                <td style="color:var(--text-muted)">ayesha@email.com</td>
                 <td>+92 321 7778888</td>
                 <td style="color:var(--text-muted)">35202-XXXXXXX-4</td>
                 <td>Lahore</td>
@@ -1191,8 +1133,65 @@ investors.forEach(inv => {
   <div class="toast-text"><strong id="toastTitle"></strong><span id="toastMsg"></span></div>
 </div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
+// ======= FETCH DASHBOARD DATA =======
+fetch('get_dashboard_data.php')
+  .then(response => response.json())
+  .then(result => {
+    console.log(result);
+    if (!result.success) {
+      alert(result.message);
+      return;
+    }
+    const stats = result.stats || {};
+    const investors = result.investors || [];
+
+    // STATS
+    document.getElementById("statProps").innerText = 0;
+    document.getElementById("statInvestors").innerText = stats.active_investors || 0;
+    document.getElementById("statCheques").innerText = stats.active_cheques || 0;
+
+    // TABLE
+    const tbody = document.getElementById("investorsBody");
+    tbody.innerHTML = "";
+
+    investors.forEach(inv => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${inv.id}</td>
+          <td><strong>${inv.full_name}</strong></td>
+          <td>${inv.email}</td>
+          <td>${inv.phone || '-'}</td>
+          <td>${inv.cnic || '-'}</td>
+          <td>${inv.city || '-'}</td>
+          <td>${inv.created_at}</td>
+          <td>
+            <span class="badge badge-gold">${inv.status}</span>
+          </td>
+          <td>
+            <button class="action-btn"
+              onclick="viewInvestor({
+                id:'${inv.id}',
+                name:'${inv.full_name}',
+                email:'${inv.email}',
+                phone:'${inv.phone || '-'}',
+                cnic:'${inv.cnic || '-'}',
+                city:'${inv.city || '-'}',
+                reg:'${inv.created_at}',
+                status:'${inv.status}',
+                investments:'0',
+                totalInvested:'—'
+              })">
+              <i class="fas fa-eye" style="color:var(--gold)"></i>
+            </button>
+          </td>
+        </tr>
+      `;
+    });
+  })
+  .catch(err => console.error('Dashboard fetch error:', err));
+
 // ======= MODAL HELPERS =======
 function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}
 function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow=''}
